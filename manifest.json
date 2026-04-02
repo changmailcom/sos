@@ -1,0 +1,22 @@
+{
+  "name": "VIBE_FIT",
+  "short_name": "VIBE_FIT",
+  "description": "AI Fashion Recommendation and Shopping App",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00FF42",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://via.placeholder.com/192x192.png?text=VIBE",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://via.placeholder.com/512x512.png?text=VIBE",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIBE_FIT - Shopping & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,400;0,700;1,700&display=swap" rel="stylesheet">
+  <!-- PWA & Mobile Optimization -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BACKGROUND MARQUEE -->
+  <div class="marquee-container" aria-hidden="true">
+    <div class="marquee-track">MUSINSA TREND ✦ STREET ✦ GORPCORE ✦ MINIMAL ✦ Y2K ✦ VINTAGE ✦ CASUAL ✦ TECHWEAR ✦&nbsp;</div>
+    <div class="marquee-track reverse">TOP 100 ✦ OVERFIT ✦ WIDE PANTS ✦ KNIT ✦ CARGO ✦ LEATHER JACKET ✦&nbsp;</div>
+    <div class="marquee-track">NEW ARRIVALS ✦ EXCLUSIVE ✦ HYPED ✦ LIMITED EDITION ✦ SOLD OUT ✦&nbsp;</div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="top-nav">
+    <div class="nav-logo">VIBE<span>_FIT</span></div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-target="shop-view">SHOP</button>
+      <button class="nav-tab" data-target="ai-view">AI VIBE_FIT</button>
+    </div>
+  </nav>
+
+  <div class="main-wrapper">
+    
+    <!-- ==================== -->
+    <!-- VIEW 1: NORMAL SHOP  -->
+    <!-- ==================== -->
+    <section id="shop-view" class="view-section active">
+      <h2 class="view-title">CATALOG</h2>
+      
+      <!-- Category Filters -->
+      <div class="shop-filters">
+        <button class="filter-btn active" data-category="All">ALL</button>
+        <button class="filter-btn" data-category="Top">TOP</button>
+        <button class="filter-btn" data-category="Bottom">BOTTOM</button>
+        <button class="filter-btn" data-category="Outer">OUTER</button>
+        <button class="filter-btn" data-category="Shoes">SHOES</button>
+      </div>
+
+      <!-- Shop Grid -->
+      <div id="shop-grid" class="masonry-grid">
+        <!-- Injected by app.js -->
+      </div>
+    </section>
+
+
+    <!-- ==================== -->
+    <!-- VIEW 2: AI STANDALONE -->
+    <!-- ==================== -->
+    <section id="ai-view" class="view-section">
+      <h2 class="view-title">FIND YOUR <span>VIBE</span></h2>
+      
+      <form id="analysis-form" class="analysis-form">
+        <div class="form-group full-width">
+          <label for="photo">UPLOAD YOUR VIBE (PHOTO) <span style="font-size: 1rem; color:var(--color-accent);">(OPTIONAL)</span></label>
+          <input type="file" id="photo" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label for="height">HEIGHT (CM)</label>
+          <input type="number" id="height" placeholder="175" required>
+        </div>
+
+        <div class="form-group">
+          <label for="weight">WEIGHT (KG)</label>
+          <input type="number" id="weight" placeholder="65" required>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="custom-req">CUSTOM MOOD / REQUIREMENTS</label>
+          <textarea id="custom-req" rows="3" placeholder="예: 요즘 유행하는 힙한 꾸안꾸 스타일로 추천해줘"></textarea>
+        </div>
+
+        <div class="form-group full-width">
+          <label for="concept">TARGET VIBE</label>
+          <select id="concept" required>
+            <option value="all">ALL STYLES (RANDOM)</option>
+            <option value="스트릿">STREET</option>
+            <option value="미니멀">MINIMAL</option>
+            <option value="고프코어">GORPCORE</option>
+            <option value="빈티지">VINTAGE</option>
+            <option value="캐주얼">CASUAL</option>
+          </select>
+        </div>
+
+        <button type="submit" id="analyze-btn" class="btn-analyze">ANALYZE NOW</button>
+      </form>
+
+      <!-- AI RESULTS -->
+      <div id="results-section" class="results-section">
+        <h2 class="results-title" style="margin-top: 4rem;">AI FOUND <span><span id="results-count">0</span> FITS</span></h2>
+        <div id="masonry-grid" class="masonry-grid">
+          <!-- Injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- LOADING OVERLAY -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-text">ANALYZING DNA...</div>
+    <div class="loading-subtext">processing visual data</div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
